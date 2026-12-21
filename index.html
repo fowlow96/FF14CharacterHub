@@ -1,6 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+ <style>
+    a {
+      color: #ffffff;
+    }
+  </style>  
 <meta charset="UTF-8">
 <link rel="stylesheet" href="hub.css">
 <title>Character Hub</title>
@@ -59,7 +64,7 @@
     
 <div id="Maerec" class="characterbox animate-on-entry" 
     data-portrait="images/Maerecselect.png"
-    data-bio="<h1>The Mercenary</h1>This is a test. Maerec's voiceclaim is Brynjolf from Skyrim."
+    data-bio="<h1>The Mercenary</h1><center><a href='https://rphub.co/ch/3614' target='_blank'>Full Profile Link Here.</a></center><br>A former Maelstrom Captain now dishonorably discharged and working as a private mercenary. Maerec is a charismatic Highlander with a checkered past and an unfortunate drinking habit. Despite his normally friendly demeanor he has a penchant for dark work, and rarely allows morality to get in the way of his desire to accomplish his goals.<br><br><h1>Overview</h1><u>Age:</u> 31<br><u>Height:</u> 6 fulms 3 ilms.<br><u>Languages:</u> Common<br><u>Occupation:</u> Security Consultant<br><u>True Occupation:</u> Private Mercenary<br><u>Voice Claim:</u> Brynjolf (Skryim)<br><u>Alignment:</u> True Neutral/Neutral Evil<br><h1>At A Glance</h1><u>Born A Hunter:</u> Maerec was born in the Shroud and possessed a natural talent with a bow from a young age. After losing his home and tiring of his foster family in Gridania, he ran away to see the world.<br><br><u>Maelstrom History:</u> After a short period of wandering Eorzea, Maerec was convinced by a mentor to travel to Limsa and enlist in the Maelstrom. He served the Grand Company for twelve years.<br><br><u>Swordsman:</u> Joining a special counter raiding detachment a few years into his new career, Maerec trained with his Captain to become a swordsman, utilizing a unique fighting style that incorporates a longsword and a parrying dagger.<br><br><u>Fall From Grace:</u> Losing most of his crew in a deadly ambush, Maerec turned to the bottle and became a Captain himself. Nicknamed 'The Sea Wolf', his desire for revenge and cold blooded demeanor eventually led to him being dishonorably discharged from the Maelstrom.<br><br><u>Criminal Involvement:</u> With no direction and the last of his scruples burned away, Maerec turned to selling his blade for profit. His skill and ruthlessness soon caused him to plummet into the criminal underworld, where he now works as a mercenary."
     data-sound="sounds/Maereclines.wav"
     data-namecard="images/Maerecname.png"
     data-jobcard="images/rogue.png"
@@ -125,10 +130,12 @@
   let currentVoice = null; 
   const bgMusic = new Audio('sounds/HipDipper.mp3'); 
   bgMusic.loop = true; 
-  bgMusic.volume = 0.2; 
+  bgMusic.volume = 0.08; 
+  const soundVolume = 0.25;
 
   splash.addEventListener('click', () => {
     const coinSound = new Audio('sounds/Coin.mp3'); 
+    coinSound.volume = soundVolume;
     coinSound.play().catch(error => console.log("Sound blocked:", error));
 
     setTimeout(() => {
@@ -225,28 +232,30 @@
       const characterSoundPath = box.dataset.sound;
       if (characterSoundPath) {
          currentVoice = new Audio(characterSoundPath); 
+         currentVoice.volume = soundVolume; 
          
          if (!bgMusic.paused) {
-           bgMusic.volume = 0.1;
+           bgMusic.volume = 0.08;
          }
 
          currentVoice.play().catch(error => {
              console.log("No Audio", error); 
-             if (!bgMusic.paused) bgMusic.volume = 0.2;
+             if (!bgMusic.paused) bgMusic.volume = 0.08;
          });
 
          currentVoice.addEventListener('ended', () => {
            if (!bgMusic.paused) {
-             bgMusic.volume = 0.2;
+             bgMusic.volume = 0.08;
            }
          });
       } else {
          if (!bgMusic.paused) {
-           bgMusic.volume = 0.2;
+           bgMusic.volume = 0.08;
          }
       }
       
       const clickSound = new Audio('sounds/picked.wav');
+      clickSound.volume = soundVolume;
       clickSound.play().catch(error => {}); 
     });
 
@@ -257,6 +266,7 @@
 
         const hoverSound = new Audio('sounds/select.wav');
         hoverSound.currentTime = 0; 
+        hoverSound.volume = soundVolume;
         hoverSound.play().catch(error => {});
     });
   });
@@ -277,7 +287,7 @@
     }
 
     if (!bgMusic.paused) {
-      bgMusic.volume = 0.2;
+      bgMusic.volume = 0.08;
     }
 
     mapDiv.style.backgroundImage = "url('images/Worldmap.png')";
@@ -289,7 +299,7 @@
     jobCardDiv.style.display = 'none';
     portraitDiv.style.display = 'none';
 
-    bioDiv.innerHTML = "Thank you for viewing my page! This is a custom website that I built myself and layered on top of Carrd's system, clearly inspired by various fighting game character selection screens. If you're reading this, it means you've taken time out of your day to appreciate my work, and so I appreciate you! If you have any questions, want to role play, or have any other concerns, please feel free to reach out to me on Discord; my handle is 'Fowlow'. Keep reading for a comprehensive list of various sounds, images, and other tools that I used to help this dream come to life. If you are the owner of any of these aforementioned sources and would prefer I not use them, or if I've forgotten to credit you at all, please do not hesitate to reach out :).<br><br><u>CRT Effect On Splash:</u> From Reddit User XQuader: https://google.com<br><br><u>Coin Sound Effect:</u> From A Stock Sound Website: https://pixabay.com<br><br><u>Background Image:</u> From Art Of Fighting 3. https://fightersgeneration.com<br><br><u>Final Fantasy Inspired Text Box:</u> A website used for generating the code helped me make it myself! https://codepen.io<br><br><u>Shadowbringers Font:</u> I generated images from here: https://fontmeme.com<br><br><u>Background Song:</u> Hip Dipper by Arch Echo: https://youtube.com<br><br>All other sources, including the map, sound, help icons, and menu sound effects come directly from FF14 itself. Pictures of my characters are credited to my lovely wife, Hannah. Sources for voice claim sound effects can be found on the corresponding character's page. ";
+    bioDiv.innerHTML = "Thank you for viewing my page! This is a custom website that I built myself and layered on top of Carrd's system, clearly inspired by various fighting game character selection screens. If you're reading this, it means you've taken time out of your day to appreciate my work, and so I appreciate you! If you have any questions, want to role play, or have any other concerns, please feel free to reach out to me on Discord; my handle is 'Fowlow'. Keep reading for a comprehensive list of various sounds, images, and other tools that I used to help this dream come to life. If you are the owner of any of these aforementioned sources and would prefer I not use them, or if I've forgotten to credit you at all, please do not hesitate to reach out :).<br><br><u>CRT Effect On Splash:</u> <a href='https://drive.google.com/file/d/1_Un8QR_s3t_x56cubg3S1lrRYsirnuIt/view' target = 'blank'>From Reddit User XQuader</a><br><br><u>Coin Sound Effect:</u> <a href='https://pixabay.com/sound-effects/film-special-effects-dropping-a-coin-478359/' target = 'blank'>From A Stock Sound Website</a><br><br><u>Background Image:</u> <a href='https://www.fightersgeneration.com/games/aof3-p3-4.html' target = 'blank'>From Art Of Fighting 3</a><br><br><u>Final Fantasy Inspired Text Box:</u> From a website used for testing code. <a href='https://codepen.io/Kaizzo/pen/aGWwMM' target = 'blank'>Original made by Kaizzo,</a> though I used this to figure out how to make it myself.<br><br><u>Shadowbringers Font:</u> I generated images from <a href='https://fontmeme.com/final-fantasy-xiv-font/' target = 'blank'>this font website</a><br><br><u>Background Song:</u> <a href='https://www.youtube.com/watch?v=vZ-DGCCWpaU' target = 'blank'>Hip Dipper by Arch Echo</a><br><br>All other sources, including the map, sound, help icons, and menu sound effects come directly from FF14 itself. Pictures of my characters are credited to my lovely wife, Hannah. Sources for voice claim sound effects can be found on the corresponding character's page. ";
     
     bioDiv.style.opacity = '0';
     bioDiv.style.display = 'block';
@@ -299,12 +309,13 @@
     bioDiv.classList.add('animate-panel');
 
     const helpSound = new Audio('sounds/select.wav');
+    helpSound.volume = soundVolume;
     helpSound.play().catch(error => {});
   });
 
   musicButton.addEventListener('click', () => {
     if (bgMusic.paused) {
-      bgMusic.volume = (currentVoice && !currentVoice.paused) ? 0.05 : 0.2;
+      bgMusic.volume = (currentVoice && !currentVoice.paused) ? 0.05 : 0.08;
       bgMusic.play().catch(error => {
         console.log("Audio playback failed or blocked by browser:", error);
       });
