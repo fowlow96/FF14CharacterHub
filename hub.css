@@ -51,6 +51,10 @@ text-align: center;
 font-size: x-large; 
 }
 
+h8 {
+font-size: x-small;   
+}
+
 #container {
 position: absolute; 
 top: 0%; 
@@ -153,6 +157,10 @@ border-radius: 20%;
 filter: grayscale(100%); 
 transition: all 0.2s ease;
 cursor: pointer;
+background-size: 100%; 
+background-repeat: no-repeat;
+background-clip: padding-box;
+background-origin: border-box;
 }
 
 .characterbox:hover {
@@ -171,65 +179,56 @@ transition: all 0.2s ease;
 #Cedrik {
 top: 45%;
 left: 40%;
-background: url('images/Cedrikphoto.png');
-background-size: contain; 
+background-image: url('images/Cedrikphoto.png');
 }
 
 #Hal {
 top: 45%;
 left: 47.5%;
-background: url('images/Halphoto.png');
-background-size: contain; 
+background-image: url('images/Halphoto.png');
 }
 
 #Khal{
 top: 45%;
 left: 55%;
-background: url('images/Khalphoto.png');
-background-size: contain; 
+background-image: url('images/Khalphoto.png');
 }
 
 #Leon{
 top: 60%;
 left: 40%;
-background: url('images/Leonphoto.png');
-background-size: contain; 
+background-image: url('images/Leonphoto.png');
 }
 
 #Maerec{
 top: 60%;
 left: 47.5%;
-background: url('images/Maerecphoto.png'); 
-background-size: contain; 
+background-image: url('images/Maerecphoto.png'); 
 }
 
 
 #Rhaya{
 top: 60%;
 left: 55%;
-background: url('images/Rhayaphoto.png'); 
-background-size: contain; 
+background-image: url('images/Rhayaphoto.png'); 
 }
 
 #Uyo{
 top: 75%;
 left: 40%;
-background: url('images/Uyophoto.png'); 
-background-size: contain; 
+background-image: url('images/Uyophoto.png'); 
 }
 
 #Vadim{
 top: 75%;
 left: 47.5%;
-background: url('images/Vadimphoto.png'); 
-background-size: contain; 
+background-image: url('images/Vadimphoto.png'); 
 }
 
 #Wez{
 top: 75%;
 left: 55%;
-background: url('images/Wezzphoto.png'); 
-background-size: contain; 
+background-image: url('images/Wezzphoto.png'); 
 }
 
 #characterimage {
